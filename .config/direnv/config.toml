@@ -1,3 +1,9 @@
 hide_env_diff = true
 # Silence the routine loading/unloading chatter; errors and warnings still print.
 log_filter = "^direnv: (loading|unloading)"
+
+[whitelist]
+prefix = [
+	"/Users/doug.ludlow/.claude/worktrees/swell-platform",
+	"/Users/doug.ludlow/.codex/worktrees",
+]

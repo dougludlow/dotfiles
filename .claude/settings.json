@@ -1,78 +1,154 @@
 {
-  "attribution": {
-    "commit": "",
-    "pr": "",
-    "sessionUrl": false
-  },
-  "includeCoAuthoredBy": false,
-  "autoMemoryEnabled": false,
-  "permissions": {
-    "allow": [
-      "Edit",
-      "Glob",
-      "Grep",
-      "LS",
-      "MultiEdit",
-      "Read",
-      "Bash(cat *)",
-      "Bash(cat:*)",
-      "Bash(cd *)",
-      "Bash(echo:*)",
-      "Bash(find *)",
-      "Bash(gh pr create *)",
-      "Bash(git *)",
-      "Bash(git commit:*)",
-      "Bash(git diff:*)",
-      "Bash(grep *)",
-      "Bash(head *)",
-      "Bash(ls *)",
-      "Bash(node *)",
-      "Bash(npm *)",
-      "Bash(npx jest *)",
-      "Bash(npx nx *)",
-      "Bash(nx *)",
-      "Bash(pnpm *)",
-      "Bash(python3 *)",
-      "Bash(tail *)"
-    ],
-    "deny": [
-      "Read(**/.env*)",
-      "Read(**/.dev.vars*)",
-      "Read(**/*.pem)",
-      "Read(**/*.key)",
-      "Read(**/secrets/**)",
-      "Read(**/credentials/**)",
-      "Read(**/.aws/**)",
-      "Read(**/.ssh/**)",
-      "Read(**/config/database.yml)",
-      "Read(**/config/credentials.json)",
-      "Read(**/.npmrc)",
-      "Read(**/.pypirc)",
-      "Write(**/.env*)",
-      "Write(**/secrets/**)",
-      "Write(**/.ssh/**)"
-    ],
-    "defaultMode": "auto"
-  },
-  "enabledPlugins": {
-    "codex@openai-codex": true,
-    "night-owl@claude-themes-library": true
-  },
-  "extraKnownMarketplaces": {
-    "openai-codex": {
-      "source": {
-        "source": "github",
-        "repo": "openai/codex-plugin-cc"
-      }
-    },
-    "claude-themes-library": {
-      "source": {
-        "source": "github",
-        "repo": "Skynettheone/claude-themes"
-      }
-    }
-  },
-  "tui": "fullscreen",
-  "theme": "auto",
-  "skipAutoPermissionPrompt": true
+	"attribution": {
+		"commit": "",
+		"pr": "",
+		"sessionUrl": false
+	},
+	"includeCoAuthoredBy": false,
+	"autoMemoryEnabled": false,
+	"permissions": {
+		"allow": [
+			"Edit",
+			"Glob",
+			"Grep",
+			"Read",
+			"Bash(cat *)",
+			"Bash(cd *)",
+			"Bash(echo *)",
+			"Bash(find *)",
+			"Bash(gh pr create *)",
+			"Bash(git *)",
+			"Bash(grep *)",
+			"Bash(head *)",
+			"Bash(ls *)",
+			"Bash(node *)",
+			"Bash(npm *)",
+			"Bash(npx jest *)",
+			"Bash(npx nx *)",
+			"Bash(nx *)",
+			"Bash(pnpm *)",
+			"Bash(python3 *)",
+			"Bash(tail *)",
+			"Bash(rg *)",
+			"Bash(gh pr view *)",
+			"Bash(gh pr diff *)",
+			"Bash(gh pr checks *)",
+			"Bash(gh pr list *)",
+			"Bash(gh pr comment *)",
+			"Bash(gh api *)",
+			"Bash(gh run view *)",
+			"Bash(gh run list *)",
+			"Bash(node scripts/ci-log.mjs *)",
+			"Bash(node_modules/.bin/tsgo *)",
+			"Bash(pnpm exec eslint *)",
+			"Bash(npx prettier *)",
+			"Bash(direnv exec . ./scripts/nx-agent.sh *)",
+			"Bash(direnv exec . pnpm *)",
+			"Bash(docker compose *)",
+			"Bash(kubectl --context nonprod get *)",
+			"Bash(kubectl --context nonprod describe *)",
+			"Bash(kubectl --context nonprod logs *)",
+			"Bash(kubectl --context prod get *)",
+			"Bash(kubectl --context prod describe *)",
+			"Bash(kubectl --context prod logs *)",
+			"Bash(kubectl --context=nonprod get *)",
+			"Bash(kubectl --context=nonprod describe *)",
+			"Bash(kubectl --context=nonprod logs *)",
+			"Bash(kubectl --context=prod get *)",
+			"Bash(kubectl --context=prod describe *)",
+			"Bash(kubectl --context=prod logs *)",
+			"Bash(aws sts get-caller-identity *)",
+			"Bash(aws s3api list-objects-v2 *)",
+			"Bash(aws s3api head-object *)",
+			"Bash(aws elbv2 describe-target-groups *)",
+			"Bash(aws elbv2 describe-target-health *)",
+			"Bash(aws elbv2 describe-load-balancers *)",
+			"Bash(pulumi preview *)",
+			"mcp__3169e56f-8453-45bb-8949-2c78239cd33a__get_issue",
+			"mcp__3169e56f-8453-45bb-8949-2c78239cd33a__list_issues",
+			"mcp__3169e56f-8453-45bb-8949-2c78239cd33a__list_comments",
+			"mcp__3169e56f-8453-45bb-8949-2c78239cd33a__list_issue_statuses",
+			"mcp__3169e56f-8453-45bb-8949-2c78239cd33a__list_issue_labels",
+			"mcp__3169e56f-8453-45bb-8949-2c78239cd33a__get_project",
+			"mcp__3169e56f-8453-45bb-8949-2c78239cd33a__list_projects"
+		],
+		"ask": [
+			"Bash(git push --force *)",
+			"Bash(git push -f *)",
+			"Bash(git push --delete *)",
+			"Bash(git push -d *)",
+			"Bash(git push --mirror *)",
+			"Bash(git push --prune *)"
+		],
+		"deny": [
+			"Read(**/.env)",
+			"Read(**/.env.local)",
+			"Read(**/.env.*.local)",
+			"Read(**/.env.development)",
+			"Read(**/.env.staging)",
+			"Read(**/.env.production)",
+			"Read(**/.env.test)",
+			"Read(**/.dev.vars*)",
+			"Read(**/*.pem)",
+			"Read(**/*.key)",
+			"Read(**/secrets/**)",
+			"Read(**/credentials/**)",
+			"Read(**/.aws/**)",
+			"Read(**/.ssh/**)",
+			"Read(**/config/database.yml)",
+			"Read(**/config/credentials.json)",
+			"Read(**/.npmrc)",
+			"Read(**/.pypirc)",
+			"Write(**/.env)",
+			"Write(**/.env.local)",
+			"Write(**/.env.*.local)",
+			"Write(**/.env.development)",
+			"Write(**/.env.staging)",
+			"Write(**/.env.production)",
+			"Write(**/.env.test)",
+			"Write(**/secrets/**)",
+			"Write(**/.ssh/**)"
+		],
+		"defaultMode": "auto"
+	},
+	"autoMode": {
+		"environment": [
+			"$defaults",
+			"Solo developer machine. Trusted repos: ~/Source/swell/* and their worktrees under ~/.claude/worktrees and ~/.codex/worktrees. GitHub org: Swell-Platform.",
+			"Each session owns its worktree; resetting or renaming its own feature branch there is routine.",
+			"Local development uses direnv, OrbStack Docker, and localhost servers."
+		],
+		"allow": [
+			"$defaults",
+			"Running `direnv allow` inside a trusted Swell worktree.",
+			"Read-only SELECT and metadata queries through workpane_* and opensearch-* MCP servers, including production.",
+			"Starting localhost-only dev or static file servers.",
+			"Starting Claude sessions in the trusted Swell repos."
+		],
+		"soft_deny": [
+			"$defaults",
+			"Any write, DDL, or mutation against production data stores."
+		]
+	},
+	"enabledPlugins": {
+		"codex@openai-codex": true,
+		"night-owl@claude-themes-library": true
+	},
+	"extraKnownMarketplaces": {
+		"openai-codex": {
+			"source": {
+				"source": "github",
+				"repo": "openai/codex-plugin-cc"
+			}
+		},
+		"claude-themes-library": {
+			"source": {
+				"source": "github",
+				"repo": "Skynettheone/claude-themes"
+			}
+		}
+	},
+	"tui": "fullscreen",
+	"theme": "auto",
+	"skipAutoPermissionPrompt": true
 }

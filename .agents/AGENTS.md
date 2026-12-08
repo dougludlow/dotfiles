@@ -24,6 +24,12 @@ After creating the draft pull request and requesting a code review, run the `bab
 
 Use Conventional Commits for git commits: `type(scope): imperative subject`, subject <= 72 characters, no trailing period. Types: feat, fix, refactor, test, docs, chore, revert. Scope is required unless the change is genuinely repo-wide. When a Linear ticket applies, append the id to the subject, e.g. `fix(integrations): clear stale enterprise ids (SE-1816)`.
 
+## Tool use
+
+Use the dedicated file tools to read, search, and edit files. Reserve the shell for commands that have no dedicated tool; do not edit files with Python heredocs or `sed -i`, or read them with `cat`/`sed -n`.
+
+Keep each shell call to one purpose and run it from the working directory without a leading `cd`. One flagged subcommand blocks the whole chain, so unrelated commands go in separate calls.
+
 ## Research and documentation output
 
 Return research, explanations, suggestions, and plans in chat unless I explicitly request a saved artifact. Do not create repository documentation merely because a skill requires saving its output. This preference overrides skill instructions about output location.

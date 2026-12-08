@@ -94,3 +94,4 @@ export WASMER_DIR="/Users/doug.ludlow/.wasmer"
 
 # opencode
 export PATH=/Users/doug.ludlow/.opencode/bin:$PATH
+export PATH=/opt/homebrew/bin:$PATH

@@ -1,12 +1,14 @@
 default_permissions = "Default"
-model = "gpt-6.1-sol"
-model_reasoning_effort = "xhigh"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
 personality = "pragmatic"
 approval_policy = "on-request"
 approvals_reviewer = "auto_review"
-service_tier = "default"
+service_tier = "priority"
 
 notify = ["/Users/doug.ludlow/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
+model_reasoning_summary = "detailed"
+model_verbosity = "medium"
 
 
 [agents]
@@ -83,6 +85,9 @@ enabled = true
 [plugins."computer-use@openai-bundled"]
 enabled = true
 
+[plugins."plan@openai-bundled"]
+enabled = true
+
 [apps.asdk_app_69a089a326dc8191b32a3f2553f5be2c.tools."linear mcp server_research"]
 approval_mode = "approve"
 
@@ -106,12 +111,12 @@ url = "https://mcp.datadoghq.com/api/unstable/mcp-server/mcp?toolsets=core,alert
 url = "https://mcp.context7.com/mcp/oauth"
 
 [mcp_servers.opensearch-prod]
-url = "http://127.0.0.1:19901/mcp"
-http_headers_helper = "/Users/doug.ludlow/.local/share/opensearch-mcp/.venv/bin/python /Users/doug.ludlow/.local/share/opensearch-mcp/http-headers.py prod"
+url = "https://search-events-prod-7f1126c-aadpr6fv6kefhrjkwhtv6nrdj4.us-west-2.es.amazonaws.com/_plugins/_ml/mcp"
+http_headers_helper = "/bin/cat /Users/doug.ludlow/.config/opensearch-mcp/prod-headers.json"
 
 [mcp_servers.opensearch-nonprod]
-url = "http://127.0.0.1:19902/mcp"
-http_headers_helper = "/Users/doug.ludlow/.local/share/opensearch-mcp/.venv/bin/python /Users/doug.ludlow/.local/share/opensearch-mcp/http-headers.py nonprod"
+url = "https://search-events-nonprod-619162d-dzk5owp35ijw72xjvwpedvymfq.us-west-2.es.amazonaws.com/_plugins/_ml/mcp"
+http_headers_helper = "/bin/cat /Users/doug.ludlow/.config/opensearch-mcp/nonprod-headers.json"
 
 [mcp_servers.workpane_local_main]
 url = "http://127.0.0.1:8000/mcp"
@@ -155,7 +160,7 @@ enabled = true
 [mcp_servers.node_repl]
 args = []
 command = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl"
-env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY"]
+env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY", "CODEX_APP_RUNTIME_CLI_PATH"]
 startup_timeout_sec = 120
 
 [mcp_servers.node_repl.env]
@@ -170,10 +175,11 @@ NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1111.21308"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/doug.ludlow/.codex/plugins/cache/openai-bundled/browser/26.1111.21308/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+BROWSER_USE_CODEX_APP_VERSION = "26.1201.41126"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/doug.ludlow/.codex/plugins/cache/openai-bundled/browser/26.1201.41126/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
 SKY_CUA_SERVICE_PATH = "/Users/doug.ludlow/.codex/computer-use/Codex Computer Use.app"
 CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
+NODE_REPL_LAZY_TRUSTED_WORKER = "0"
 
 
 [projects."/Users/doug.ludlow/.dotfiles"]
@@ -201,6 +207,9 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [projects."/Users/doug.ludlow/Source/dougludlow/skills"]
+trust_level = "trusted"
+
+[projects."/Users/doug.ludlow/Documents/ChatGPT/raspberry pi"]
 trust_level = "trusted"
 
 [marketplaces.openai-bundled]
@@ -243,7 +252,7 @@ dictationDictionary = []
 ambient-suggestions-enabled = false
 dock-icon-preference = "app-default"
 enabled-reasoning-efforts = ["low", "medium", "high", "xhigh"]
-useFontSmoothing = false
+useFontSmoothing = true
 selected-avatar-id = "rocky"
 worktree-upstream-refresh-mode = "best-effort"
 defaultTerminalLocation = "right"
@@ -259,9 +268,9 @@ worktree-repository-preferences = [{ hostId = "local", commonDir = "/Users/doug.
 
 [desktop.appearanceLightChromeTheme]
 accent = "#0169cc"
-contrast = 46
+contrast = 45
 ink = "#0d0d0d"
-opaqueWindows = true
+opaqueWindows = false
 surface = "#ffffff"
 
 [desktop.appearanceLightChromeTheme.fonts]
@@ -271,24 +280,25 @@ diffAdded = "#00a240"
 diffRemoved = "#e02e2a"
 skill = "#751ed9"
 
+[desktop.open-in-target-preferences]
+global = "vscode"
+
 [desktop.appearanceDarkChromeTheme]
 accent = "#ff5c5c"
-contrast = 100
+accentSource = "custom"
+contrast = 60
 ink = "#e4e4e7"
-opaqueWindows = true
+opaqueWindows = false
 surface = "#111827"
 
 [desktop.appearanceDarkChromeTheme.fonts]
-code = "Maple Mono NF, Jetbrains Mono, Menlo, Consolas, monospace"
+code = '"Maple Mono NF"'
 ui = "Satoshi"
 
 [desktop.appearanceDarkChromeTheme.semanticColors]
 diffAdded = "#22c55e"
 diffRemoved = "#ff5c5c"
-skill = "#3b82f6"
-
-[desktop.open-in-target-preferences]
-global = "vscode"
+skill = "#ad7bf9"
 
 [shell_environment_policy.set]
 TMPDIR = "/private/tmp"
@@ -328,7 +338,7 @@ allow_local_binding = true
 "swellcx.localhost" = "allow"
 
 [permissions.Default.network.unix_sockets]
-"/var/run/com.apple.launchd.cqEESLJyGT/Listeners" = "allow"
+"/Users/doug.ludlow/.ssh/github-agent.sock" = "allow"
 "/private/tmp/tsx-502" = "allow"
 "/Users/doug.ludlow/Source/swell/swell-platform/.git/fsmonitor--daemon.ipc" = "allow"
 "/Users/doug.ludlow/.orbstack/run/docker.sock" = "allow"

@@ -57,6 +57,7 @@
     ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting: .oh-my-zsh/custom/plugins/zsh-syntax-highlighting/
     ~/.oh-my-zsh/custom/themes/powerlevel10k: .oh-my-zsh/custom/themes/powerlevel10k/
     ~/.p10k.zsh: .p10k.zsh
+    ~/.ssh/codex-github.conf: .ssh/codex-github.conf
     ~/.vscode-insiders/extensions: ~/.vscode/extensions
     ~/.zprofile: .zprofile
     ~/.zshenv: .zshenv
@@ -64,8 +65,13 @@
     ~/Library/Application Support/Code - Insiders/User/settings.json: Library/Application Support/Code/User/settings.json
     ~/Library/Application Support/Code/User/settings.json: Library/Application Support/Code/User/settings.json
     ~/Library/Application Support/iTerm2/DynamicProfiles/Default.json: Library/Application Support/iTerm2/DynamicProfiles/Default.json
+    ~/Library/LaunchAgents/local.dotfiles.github-ssh-agent.plist: Library/LaunchAgents/local.dotfiles.github-ssh-agent.plist
 
 - shell:
+    - command: ./install-codex-github-ssh.sh
+      stdin: true
+      stdout: true
+      stderr: true
     - git submodule update --init --recursive
     - command: ./postinstall.sh
       stdout: true

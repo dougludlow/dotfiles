@@ -1,166 +1,78 @@
 {
-	"permissions": {
-		"allow": [
-			"Edit",
-			"Glob",
-			"Grep",
-			"LS",
-			"MultiEdit",
-			"Read",
-			"Bash(cat *)",
-			"Bash(cat:*)",
-			"Bash(cd *)",
-			"Bash(echo:*)",
-			"Bash(find *)",
-			"Bash(gh pr create *)",
-			"Bash(git *)",
-			"Bash(git commit:*)",
-			"Bash(git diff:*)",
-			"Bash(grep *)",
-			"Bash(head *)",
-			"Bash(ls *)",
-			"Bash(node *)",
-			"Bash(npm *)",
-			"Bash(npx jest *)",
-			"Bash(npx nx *)",
-			"Bash(nx *)",
-			"Bash(pnpm *)",
-			"Bash(python3 *)",
-			"Bash(tail *)"
-		],
-		"deny": [
-			"Read(**/.env*)",
-			"Read(**/.dev.vars*)",
-			"Read(**/*.pem)",
-			"Read(**/*.key)",
-			"Read(**/secrets/**)",
-			"Read(**/credentials/**)",
-			"Read(**/.aws/**)",
-			"Read(**/.ssh/**)",
-			"Read(**/config/database.yml)",
-			"Read(**/config/credentials.json)",
-			"Read(**/.npmrc)",
-			"Read(**/.pypirc)",
-			"Write(**/.env*)",
-			"Write(**/secrets/**)",
-			"Write(**/.ssh/**)"
-		],
-		"defaultMode": "auto"
-	},
-	"hooks": {
-		"Notification": [
-			{
-				"hooks": [
-					{
-						"type": "command",
-						"command": "\"/Users/doug.ludlow/.config/iterm2/it2\" handle-agent-hook"
-					}
-				]
-			}
-		],
-		"PermissionRequest": [
-			{
-				"hooks": [
-					{
-						"type": "command",
-						"command": "\"/Users/doug.ludlow/.config/iterm2/it2\" handle-agent-hook"
-					}
-				]
-			}
-		],
-		"PostToolUse": [
-			{
-				"hooks": [
-					{
-						"type": "command",
-						"command": "\"/Users/doug.ludlow/.config/iterm2/it2\" handle-agent-hook"
-					}
-				]
-			}
-		],
-		"PreToolUse": [
-			{
-				"hooks": [
-					{
-						"type": "command",
-						"command": "\"/Users/doug.ludlow/.config/iterm2/it2\" handle-agent-hook"
-					}
-				]
-			}
-		],
-		"SessionEnd": [
-			{
-				"hooks": [
-					{
-						"type": "command",
-						"command": "\"/Users/doug.ludlow/.config/iterm2/it2\" handle-agent-hook"
-					}
-				]
-			}
-		],
-		"SessionStart": [
-			{
-				"hooks": [
-					{
-						"type": "command",
-						"command": "\"/Users/doug.ludlow/.config/iterm2/it2\" handle-agent-hook"
-					}
-				]
-			}
-		],
-		"Stop": [
-			{
-				"hooks": [
-					{
-						"type": "command",
-						"command": "\"/Users/doug.ludlow/.config/iterm2/it2\" handle-agent-hook"
-					}
-				]
-			}
-		],
-		"StopFailure": [
-			{
-				"hooks": [
-					{
-						"type": "command",
-						"command": "\"/Users/doug.ludlow/.config/iterm2/it2\" handle-agent-hook"
-					}
-				]
-			}
-		],
-		"SubagentStop": [
-			{
-				"hooks": [
-					{
-						"type": "command",
-						"command": "\"/Users/doug.ludlow/.config/iterm2/it2\" handle-agent-hook"
-					}
-				]
-			}
-		],
-		"UserPromptSubmit": [
-			{
-				"hooks": [
-					{
-						"type": "command",
-						"command": "\"/Users/doug.ludlow/.config/iterm2/it2\" handle-agent-hook"
-					}
-				]
-			}
-		]
-	},
-	"tui": "fullscreen",
-	"theme": "auto",
-	"skipAutoPermissionPrompt": true,
-	"extraKnownMarketplaces": {
-		"openai-codex": {
-			"source": {
-				"source": "github",
-				"repo": "openai/codex-plugin-cc"
-			}
-		}
-	},
-	"enabledPlugins": {
-		"codex@openai-codex": true
-	}
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "includeCoAuthoredBy": false,
+  "autoMemoryEnabled": false,
+  "permissions": {
+    "allow": [
+      "Edit",
+      "Glob",
+      "Grep",
+      "LS",
+      "MultiEdit",
+      "Read",
+      "Bash(cat *)",
+      "Bash(cat:*)",
+      "Bash(cd *)",
+      "Bash(echo:*)",
+      "Bash(find *)",
+      "Bash(gh pr create *)",
+      "Bash(git *)",
+      "Bash(git commit:*)",
+      "Bash(git diff:*)",
+      "Bash(grep *)",
+      "Bash(head *)",
+      "Bash(ls *)",
+      "Bash(node *)",
+      "Bash(npm *)",
+      "Bash(npx jest *)",
+      "Bash(npx nx *)",
+      "Bash(nx *)",
+      "Bash(pnpm *)",
+      "Bash(python3 *)",
+      "Bash(tail *)"
+    ],
+    "deny": [
+      "Read(**/.env*)",
+      "Read(**/.dev.vars*)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/secrets/**)",
+      "Read(**/credentials/**)",
+      "Read(**/.aws/**)",
+      "Read(**/.ssh/**)",
+      "Read(**/config/database.yml)",
+      "Read(**/config/credentials.json)",
+      "Read(**/.npmrc)",
+      "Read(**/.pypirc)",
+      "Write(**/.env*)",
+      "Write(**/secrets/**)",
+      "Write(**/.ssh/**)"
+    ],
+    "defaultMode": "auto"
+  },
+  "enabledPlugins": {
+    "codex@openai-codex": true,
+    "night-owl@claude-themes-library": true
+  },
+  "extraKnownMarketplaces": {
+    "openai-codex": {
+      "source": {
+        "source": "github",
+        "repo": "openai/codex-plugin-cc"
+      }
+    },
+    "claude-themes-library": {
+      "source": {
+        "source": "github",
+        "repo": "Skynettheone/claude-themes"
+      }
+    }
+  },
+  "tui": "fullscreen",
+  "theme": "auto",
+  "skipAutoPermissionPrompt": true
 }

@@ -1,19 +1,21 @@
-tap "homebrew/bundle"
-tap "ngrok/ngrok"
-tap "pulumi/tap"
-tap "redis/redis"
+tap "mongodb/brew", trusted: true
+tap "ngrok/ngrok", trusted: true
+tap "pulumi/tap", trusted: true
+tap "redis/redis", trusted: true
 # Use AWS IAM credentials to authenticate to Kubernetes
 brew "aws-iam-authenticator"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@3"
 # Official Amazon AWS command-line interface
 brew "awscli"
+# Load/unload environment variables based on $PWD
+brew "direnv"
 # Embeddable SQL OLAP Database Management System
 brew "duckdb"
 # GitHub command-line tool
 brew "gh"
 # Distributed revision control system
 brew "git"
+# Quickly rewrite git repository history
+brew "git-filter-repo"
 # Git extension for versioning large files
 brew "git-lfs"
 # Passphrase entry dialog utilizing the Assuan protocol
@@ -46,42 +48,46 @@ brew "mkcert"
 brew "moreutils"
 # Manage multiple Node.js versions
 brew "nvm"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
 # Pinentry for GPG on Mac
 brew "pinentry-mac"
 # Execute binaries from Python packages in isolated environments
 brew "pipx"
 # Python version management
 brew "pyenv"
-# Interpreted, interactive, object-oriented programming language
-brew "python@3.9"
+# Persistent key-value database, with built-in net interface
+brew "redis"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # Tools for Multiple Arcade Machine Emulator
 brew "rom-tools"
+# Safe, concurrent, practical language
+brew "rust"
 # Terminal multiplexer
 brew "tmux"
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
 # Web Assembly Binary Toolkit
 brew "wabt"
+# Executes a program periodically, showing output fullscreen
+brew "watch"
 # Process YAML, JSON, XML, CSV and properties documents from the CLI
 brew "yq"
 # UNIX shell (command interpreter)
 brew "zsh"
 # Additional completion definitions for zsh
 brew "zsh-completions"
+# This package contains standard utilities for interacting with MongoDB.
+brew "mongodb/brew/mongodb-database-tools"
 # Pulumi - Modern Infrastructure as Code. Any cloud, any language 
 brew "pulumi/tap/pulumi"
-# Export photos from Apple Photos app and query the Photos database
-brew "rhettbull/osxphotos/osxphotos"
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # Command-line interface for 1Password
 cask "1password-cli"
 # Application launcher and productivity software
 cask "alfred"
-# Antivirus software
-cask "avast-security"
 # Managed client-based VPN service to securely access AWS resources
 cask "aws-vpn-client"
 # Web browser focusing on privacy
@@ -104,30 +110,32 @@ cask "drata-agent"
 cask "drawio"
 # Client for the Dropbox cloud storage service
 cask "dropbox@beta"
+# Monospaced coding font with Nerd Fonts icons
 cask "font-maple-mono-nf"
+# Roboto Mono patched with Nerd Fonts developer icons
 cask "font-roboto-mono-nerd-font"
 # Free and open-source image editor
 cask "gimp"
 # Web browser
 cask "google-chrome"
-# Desktop automation for automatic KVM display switching
+# Desktop automation application
 cask "hammerspoon"
 # Terminal emulator as alternative to Apple's Terminal app
 cask "iterm2"
 # App to manage software development and track bugs
-cask "linear-linear"
+cask "linear"
 # Native app email client for Gmail
 cask "mimestream"
 # Interactive tool for analyzing MongoDB data
 cask "mongodb-compass"
 # Reverse proxy, secure introspectable tunnels to localhost
 cask "ngrok"
+# AI coding agent desktop client
+cask "opencode-desktop"
 # Replacement for Docker Desktop
 cask "orbstack"
 # GUI client for PostgreSQL databases
 cask "postico"
-# Redis is an in-memory database that persists on disk. The data model is key-value, but many different kind of values are supported: Strings, Lists, Sets, Sorted Sets, Hashes, Streams, HyperLogLogs, Bitmaps.
-cask "redis/redis/redis"
 # Team communication and collaboration software
 cask "slack"
 # Text editor for code, markup and prose
@@ -138,6 +146,8 @@ cask "tailscale-app"
 cask "visual-studio-code"
 # Open-source code editor
 cask "visual-studio-code@insiders"
+# Rust-based terminal
+cask "warp"
 # Open-source version of the X.Org X Window System
 cask "xquartz"
 # Gecko based web browser
@@ -151,6 +161,7 @@ vscode "esbenp.prettier-vscode"
 vscode "firsttris.vscode-jest-runner"
 vscode "flesler.url-encode"
 vscode "foxundermoon.shell-format"
+vscode "github.vscode-github-actions"
 vscode "github.vscode-pull-request-github"
 vscode "gurumukhi.selected-lines-count"
 vscode "humao.rest-client"
@@ -158,13 +169,16 @@ vscode "johnpapa.vscode-peacock"
 vscode "johnpapa.winteriscoming"
 vscode "mechatroner.rainbow-csv"
 vscode "mikestead.dotenv"
+vscode "mkhl.direnv"
 vscode "ms-azuretools.vscode-containers"
 vscode "ms-ossdata.vscode-pgsql"
 vscode "ms-playwright.playwright"
 vscode "ms-vscode-remote.remote-containers"
+vscode "ms-vscode.vscode-chat-customizations-evaluations"
 vscode "ms-vscode.vscode-speech"
 vscode "nrwl.angular-console"
 vscode "openai.chatgpt"
+vscode "openai.codex-audio"
 vscode "prisma.prisma"
 vscode "redhat.vscode-xml"
 vscode "renesaarsoo.sql-formatter-vsc"
@@ -175,3 +189,5 @@ vscode "tamasfe.even-better-toml"
 vscode "typescriptteam.native-preview"
 vscode "vstirbu.vscode-mermaid-preview"
 vscode "yoavbls.pretty-ts-errors"
+uv "snowflake-cli"
+npm "corepack"
